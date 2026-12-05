@@ -28,16 +28,22 @@ jobs:
           echo '7e94eb45ad5eaec66f69dac38b9867e7e70671fd19b24eba5257b93162293e8e  overlays/reo-nagi-school-v33.zip' | sha256sum --check
           echo '0dca55ae1894673646f5c4c1a45aff6398956020119bddf7b66b5a58c8f4ed65  overlays/reo-nagi-settings-v34.zip' | sha256sum --check
           echo 'd9f331004f904e1b9cf60964cdbbc730f0176bfcd8d5ea5b9c6ef5d2862c7f16  overlays/reo-nagi-school-pass-v35.zip' | sha256sum --check
+          echo 'a6e31097e2b5b00e3b29e4b892541b28260d28915fbfaac77e02c87cf0ed1173  overlays/reo-nagi-fullhd-v36.zip' | sha256sum --check
           unzip -q reo-nagi-v32.zip -d public
           unzip -oq overlays/reo-nagi-school-v33.zip -d public
           unzip -oq overlays/reo-nagi-settings-v34.zip -d public
           unzip -oq overlays/reo-nagi-school-pass-v35.zip -d public
+          unzip -oq overlays/reo-nagi-fullhd-v36.zip -d public
           test -s public/game.js
+          test -s public/dialogue-pages-v36.css
+          test -s public/continuity-v36.css
+          test -s public/scene-detail-v36.js
+          test -s public/assets/story-v36-field-ask.webp
           test -s public/sport-pass-v35.js
           test -s public/assets/story-v35-isagi-talk.webp
           test -s public/settings-v34.css
           test -s public/assets/story-v34-monday-reo-calls.webp
-          grep -Fq 'game.js?v=35' public/index.html
+          grep -Fq 'game.js?v=36' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
