@@ -100,6 +100,12 @@ jobs:
           test -s public/assets/story-v41-6-hall-letter.webp
           test -s public/assets/story-v41-6-classroom-panorama.webp
           grep -Fq 'game.js?v=41.6' public/index.html
+          cat overlays/v41-7-part-00 overlays/v41-7-part-01 overlays/v41-7-part-02 > reo-nagi-864-v41.7.zip
+          echo 'd8ed061c012e442495120ff740afbcb78468969feb291d2252ff39d532a36055  reo-nagi-864-v41.7.zip' | sha256sum --check
+          unzip -oq reo-nagi-864-v41.7.zip -d public
+          test -s public/laptop-key-objects-v41.7.css
+          test "$(find public/assets -maxdepth 1 -name 'story-v41-7-*.webp' | wc -l)" -eq 6
+          grep -Fq 'game.js?v=41.7' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
