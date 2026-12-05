@@ -88,6 +88,11 @@ jobs:
           test -s public/desktop-stage-v41.4.css
           grep -Fq 'desktopFitBtn' public/index.html
           grep -Fq 'game.js?v=41.4' public/index.html
+          echo '31c54cb46fffb355a2cae00448c5f7ce2b72d3a68c18ae4a6abf1406bb22d7cd  overlays/reo-nagi-laptop-look-v41.5.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-laptop-look-v41.5.zip -d public
+          test -s public/laptop-look-v41.5.css
+          grep -Fq 'laptop-look-v41.5.css' public/index.html
+          grep -Fq 'desktopFitBtn' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
