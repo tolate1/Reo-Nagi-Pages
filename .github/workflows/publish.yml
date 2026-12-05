@@ -75,6 +75,12 @@ jobs:
           test -s public/laptop-frame-v41.2.css
           grep -Fq 'laptop-frame-v41.2.css' public/index.html
           grep -Fq 'game.js?v=41.2' public/index.html
+          echo 'd6ff055bcead05bd09a4e03aef942312b40fa1100a295bcc499a619216294334  overlays/reo-nagi-desktop-v41.3.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-desktop-v41.3.zip -d public
+          test -s public/desktop-stage-v41.3.css
+          test -s public/assets/story-v41-3-hall-invite-wide.webp
+          grep -Fq 'desktop-stage-v41.3.css' public/index.html
+          grep -Fq 'game.js?v=41.3' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
