@@ -32,6 +32,7 @@ jobs:
           echo '469d80dd114d8ceb691ee3a20e92f595c937f21c3b94fc4870e70aa8ca220456  overlays/reo-nagi-phone-v37.zip' | sha256sum --check
           echo '0b6f9ab66f3b77ac8530dac39f90012dbf9edc17f45b00e2c79f4767b071bb45  overlays/reo-nagi-footwork-v38.zip' | sha256sum --check
           echo 'dac7ba5024bf06fb74d286b342aee81f292494c4dc8c884faafa7e0bbe594c53  overlays/reo-nagi-phone-motion-v39.zip' | sha256sum --check
+          echo '61d77cf044cac8590001afdb3766a38180a6ea331b103f49c4a052e448901be2  overlays/reo-nagi-audit-v40.zip' | sha256sum --check
           unzip -q reo-nagi-v32.zip -d public
           unzip -oq overlays/reo-nagi-school-v33.zip -d public
           unzip -oq overlays/reo-nagi-settings-v34.zip -d public
@@ -40,7 +41,9 @@ jobs:
           unzip -oq overlays/reo-nagi-phone-v37.zip -d public
           unzip -oq overlays/reo-nagi-footwork-v38.zip -d public
           unzip -oq overlays/reo-nagi-phone-motion-v39.zip -d public
+          unzip -oq overlays/reo-nagi-audit-v40.zip -d public
           test -s public/game.js
+          grep -Fq 'morningHeldPhoneInserts' public/game.js
           test -s public/phone-screen-v39.css
           test -s public/assets/story-v39-sat-night-phone.webp
           grep -Fq 'footwork-v39-pose' public/footwork-v38.css
@@ -57,7 +60,7 @@ jobs:
           test -s public/assets/story-v35-isagi-talk.webp
           test -s public/settings-v34.css
           test -s public/assets/story-v34-monday-reo-calls.webp
-          grep -Fq 'game.js?v=39' public/index.html
+          grep -Fq 'game.js?v=40' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
