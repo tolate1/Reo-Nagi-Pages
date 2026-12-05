@@ -93,6 +93,13 @@ jobs:
           test -s public/laptop-look-v41.5.css
           grep -Fq 'laptop-look-v41.5.css' public/index.html
           grep -Fq 'desktopFitBtn' public/index.html
+          echo '579d5771d5837e8379c3bc83ba197271c9b191c4cdfd2ddf0ecf9c406843fe80  overlays/reo-nagi-school-laptop-v41.6.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-school-laptop-v41.6.zip -d public
+          test -s public/school-camera-v41.6.css
+          test -s public/laptop-choices-v41.6.css
+          test -s public/assets/story-v41-6-hall-letter.webp
+          test -s public/assets/story-v41-6-classroom-panorama.webp
+          grep -Fq 'game.js?v=41.6' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
@@ -110,3 +117,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
