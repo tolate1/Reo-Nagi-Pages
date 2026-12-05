@@ -14,19 +14,22 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Fetch and verify the game build and hotfix
+      - name: Check out the verified overlay
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the game build and update
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh release download site-v32 --repo "$GITHUB_REPOSITORY" --pattern reo-nagi-v32.zip
           echo '276bdd78683a182109790f37a9552a7b4a9ed228d5ed480de7b45a9766c98ea4  reo-nagi-v32.zip' | sha256sum --check
-          gh release download site-v32-1 --repo "$GITHUB_REPOSITORY" --pattern reo-nagi-hotfix-v32-1.zip
-          echo 'c52b07ca114e8e51e5407cec4e0f486dda72f5d3e5edd36f8efb49365eea58de  reo-nagi-hotfix-v32-1.zip' | sha256sum --check
+          echo '7e94eb45ad5eaec66f69dac38b9867e7e70671fd19b24eba5257b93162293e8e  overlays/reo-nagi-school-v33.zip' | sha256sum --check
           unzip -q reo-nagi-v32.zip -d public
-          unzip -oq reo-nagi-hotfix-v32-1.zip -d public
+          unzip -oq overlays/reo-nagi-school-v33.zip -d public
           test -s public/game.js
-          grep -Fq 'game.js?v=32.1' public/index.html
+          grep -Fq 'game.js?v=33' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
