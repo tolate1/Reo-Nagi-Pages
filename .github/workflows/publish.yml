@@ -81,6 +81,13 @@ jobs:
           test -s public/assets/story-v41-3-hall-invite-wide.webp
           grep -Fq 'desktop-stage-v41.3.css' public/index.html
           grep -Fq 'game.js?v=41.3' public/index.html
+          cat overlays/v41-4-part-00 overlays/v41-4-part-01 overlays/v41-4-part-02 overlays/v41-4-part-03 > reo-nagi-panorama-v41.4.zip
+          echo 'ef405a92c9465372fd1abf239e95eac8857e3e9e63033268b01733a0fbbf6c26  reo-nagi-panorama-v41.4.zip' | sha256sum --check
+          unzip -oq reo-nagi-panorama-v41.4.zip -d public
+          test "$(find public/assets -maxdepth 1 -name 'story-v41-4-*-wide.webp' | wc -l)" -eq 10
+          test -s public/desktop-stage-v41.4.css
+          grep -Fq 'desktopFitBtn' public/index.html
+          grep -Fq 'game.js?v=41.4' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
