@@ -106,6 +106,11 @@ jobs:
           test -s public/laptop-key-objects-v41.7.css
           test "$(find public/assets -maxdepth 1 -name 'story-v41-7-*.webp' | wc -l)" -eq 6
           grep -Fq 'game.js?v=41.7' public/index.html
+          echo 'ef868ab0d1fbe0fc3d37971902183f1cb5a63c7f02ddcde2de73f15d075b9861  overlays/reo-nagi-pass-v41.8.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-pass-v41.8.zip -d public
+          test -s public/laptop-field-pass-v41.8.css
+          test -s public/assets/story-v41-8-field-pass-wide.webp
+          grep -Fq 'game.js?v=41.8' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
