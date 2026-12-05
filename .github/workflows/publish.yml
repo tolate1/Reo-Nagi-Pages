@@ -45,6 +45,10 @@ jobs:
           cat overlays/v41-part-00 overlays/v41-part-01 overlays/v41-part-02 overlays/v41-part-03 overlays/v41-part-04 overlays/v41-part-05 > reo-nagi-wednesday-v41.zip
           echo '597ead55e4e5ca083d82b608d44ee8301f27d37cae25588007b210a4b23f4ca6  reo-nagi-wednesday-v41.zip' | sha256sum --check
           unzip -oq reo-nagi-wednesday-v41.zip -d public
+          echo '2ad63e37996ce8845a48ef50a20ad84ed8e263a41e3c56c61e2153fc09631f93  overlays/reo-nagi-laptop-v41.1.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-laptop-v41.1.zip -d public
+          test -s public/laptop-frame-v41.1.css
+          grep -Fq 'laptop-frame-v41.1.css' public/index.html
           test "$(find public/assets -maxdepth 1 -name 'story-v41-wed-*.webp' | wc -l)" -eq 20
           test -s public/assets/story-v41-wed-missed-retake.webp
           grep -Fq 'wed-sat-continuity-v25.css?v=41' public/index.html
