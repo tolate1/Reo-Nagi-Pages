@@ -70,7 +70,11 @@ jobs:
           test -s public/assets/story-v35-isagi-talk.webp
           test -s public/settings-v34.css
           test -s public/assets/story-v34-monday-reo-calls.webp
-          grep -Fq 'game.js?v=41' public/index.html
+          echo '4c918600a228a31864fb5d6d59d591f079555af920c41130cba8008cd14fe51f  overlays/reo-nagi-laptop-v41.2.zip' | sha256sum --check
+          unzip -oq overlays/reo-nagi-laptop-v41.2.zip -d public
+          test -s public/laptop-frame-v41.2.css
+          grep -Fq 'laptop-frame-v41.2.css' public/index.html
+          grep -Fq 'game.js?v=41.2' public/index.html
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
