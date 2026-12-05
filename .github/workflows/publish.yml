@@ -1,0 +1,43 @@
+name: Publish SECOND PLACE
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch and verify the game build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download site-v32 --repo "$GITHUB_REPOSITORY" --pattern reo-nagi-v32.zip
+          echo '276bdd78683a182109790f37a9552a7b4a9ed228d5ed480de7b45a9766c98ea4  reo-nagi-v32.zip' | sha256sum --check
+          unzip -q reo-nagi-v32.zip -d public
+          test -s public/index.html
+          test -s public/game.js
+      - name: Upload the static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
