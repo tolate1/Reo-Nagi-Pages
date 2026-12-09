@@ -1,0 +1,60 @@
+.chapter2-micro-v44{position:absolute;display:block;pointer-events:none;z-index:3;contain:layout}
+.chapter2-micro-v44::before,.chapter2-micro-v44::after{
+ position:absolute;display:block;inset:0;pointer-events:none;background-repeat:no-repeat
+}
+.chapter2-micro-v44:not([data-kind=roll])::after{
+ content:"";opacity:0;
+ background-image:var(--ch2-image);background-size:var(--ch2-size);background-position:var(--ch2-offset);
+ mask-image:radial-gradient(ellipse,#000 33%,#000 46%,#000a 58%,transparent 72%);
+ animation:ch2-v44-pose var(--ch2-duration) both,ch2-v44-opacity var(--ch2-duration) both
+}
+.chapter2-micro-v44[data-kind=look]::after{
+ transform-origin:53% 79%;
+ --ch2-pose:translateY(-1px) rotate(calc(2.5deg * var(--ch2-direction)))
+}
+.chapter2-micro-v44[data-kind=listen]::after{
+ transform-origin:55% 81%;
+ --ch2-pose:translateX(1px) rotate(calc(2.4deg * var(--ch2-direction)))
+}
+.chapter2-micro-v44[data-kind=bag]::after{
+ transform-origin:46% 10%;
+ --ch2-pose:translateX(.35px) rotate(1.6deg)
+}
+/* No second ball: a same-patch turf matte covers the painted ball for the
+   duration of the move, then the roll overlay and matte disappear together. */
+.chapter2-micro-v44[data-kind=roll]{
+ animation:ch2-v44-commit var(--ch2-duration) steps(1,end) both
+}
+.chapter2-micro-v44[data-kind=roll]::before,.chapter2-micro-v44[data-kind=roll]::after{
+ content:"";background-image:var(--ch2-image);background-size:var(--ch2-size)
+}
+.chapter2-micro-v44[data-kind=roll]::before{
+ inset:-4%;
+ /* Full position supplied below, with a soft edge outside the painted sphere. */
+ background-position:var(--ch2-turf);
+ mask-image:radial-gradient(ellipse,#000 61%,#000 69%,transparent 74%);
+}
+.chapter2-micro-v44[data-kind=roll]::after{
+ background-position:var(--ch2-offset);border-radius:50%;
+ box-shadow:0 3px 4px -2px #25331a85;
+ animation:ch2-v44-roll var(--ch2-duration) cubic-bezier(.19,.40,.38,1) both
+}
+@keyframes ch2-v44-pose{
+ 0%,15%{transform:none}
+ 15%,55%{animation-timing-function:cubic-bezier(.42,0,.58,1)}
+ 47%,55%{transform:var(--ch2-pose)}
+ 85%,100%{transform:none}
+}
+@keyframes ch2-v44-opacity{
+ 0%,100%{opacity:0;animation-timing-function:ease-in-out}
+ 15%,85%{opacity:.93}
+ 85%{animation-timing-function:ease-in-out}
+}
+@keyframes ch2-v44-roll{
+ from{transform:translate(var(--ch2-travel),-1px) rotate(102deg)}
+ to{transform:translate(0,0) rotate(0deg)}
+}
+@keyframes ch2-v44-commit{
+ from{visibility:visible}to{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){.chapter2-micro-v44{display:none!important}}

@@ -111,6 +111,20 @@ jobs:
           test -s public/laptop-field-pass-v41.8.css
           test -s public/assets/story-v41-8-field-pass-wide.webp
           grep -Fq 'game.js?v=41.8' public/index.html
+          test -s runtime-v44/index.html
+          git ls-files -s -- runtime-v44 | while read -r mode sha stage file; do
+            test "$mode" = 100644
+            test "$(git hash-object "$file")" = "$sha"
+          done
+          cp -a runtime-v44/. public/
+          grep -Fq 'game.js?v=44' public/index.html
+          test -s public/chapter2-micro-v44.css
+          test -s public/chapter2-micro-v44.js
+          test "$(find public/assets -maxdepth 1 -name 'story-v44-*.webp' | wc -l)" -eq 26
+          test "$(find public/assets -maxdepth 1 -name 'story-v42-*.webp' | wc -l)" -eq 20
+          node --check public/game.js
+          node --check public/chapter2-micro-v44.js
+
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
