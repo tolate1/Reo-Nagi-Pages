@@ -312,7 +312,6 @@ function menu(){delete $('game').dataset.scene;clearGoalFx();$('compare-screen')
  const saved=parse(),existing=Boolean(saved),chapter=coverChapter(saved);
  coverAsset(chapter);
  sheet('SECOND PLACE','Последний свисток',[existing?'Глава '+String(chapter).padStart(2,'0')+' · '+coverLabel[chapter-1]:'Визуальная новелла · 6 глав'],'title');
- window.WHISTLE_TITLE?.mount($('sheet'));
  const actions=$('actions'),primary=textButton(existing?'Продолжить':'Начать игру',()=>{
   const latest=parse();if(latest){state=latest;launch(false);}else launch(true);
  });
