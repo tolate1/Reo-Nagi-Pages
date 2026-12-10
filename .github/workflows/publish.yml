@@ -138,7 +138,7 @@ jobs:
           grep -Fq 'game.js?v=44' public/index.html
           for script in public/last-whistle/*.js; do node --check "$script"; done
 
-          # Install the approved cover artwork only; do not change game data or the root v44.
+          # Install the Last Whistle menu overlay; retain game saves and root v44.
           test -s runtime-last-whistle-menu/index.html
           git ls-files -s -- runtime-last-whistle-menu | while read -r mode sha stage file; do
             test "$mode" = 100644
@@ -176,6 +176,15 @@ jobs:
           )
           grep -Fq 'menu-interface-v1.css' public/last-whistle/index.html
           test -s public/last-whistle/menu-interface-v1.css
+          grep -Fq 'menu-title-3d.css?v=blender-idle-1' public/last-whistle/index.html
+          grep -Fq 'menu-title-3d.js?v=blender-idle-1' public/last-whistle/index.html
+          node --check public/last-whistle/menu-title-3d.js
+          (cd public/last-whistle && sha256sum --check <<'TITLES'
+          e64f2b96deddfc61886440e27b9a195b5fc8160451d7efad327d96bb14a20c3e  assets/title-3d/crystal.webp
+          9a5e5436bfe054c434694f0268ad3cf563f8556a5616d2b8647a76707ea138e9  assets/title-3d/chrome.webp
+          7b2da06f4416c841e54e4dba1d8904aa968b9f8150795ebec54387b985f83508  assets/title-3d/glass.webp
+          TITLES
+          )
           node --check public/last-whistle/game.js
           grep -Fq 'second-place:last-whistle:chapter-1:v1' public/last-whistle/game.js
           grep -Fq 'game.js?v=44' public/index.html

@@ -1,0 +1,93 @@
+/* Title-only styling; the corridor, portrait composition, and story layers stay untouched. */
+body #game #sheet[data-kind="title"] .title-3d-brand{
+ display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+ width:min(100%,25rem);min-height:44px;
+}
+body #game #sheet[data-kind="title"] .title-3d-brand .eyebrow{margin:0;white-space:nowrap;line-height:1.1}
+body #game #sheet[data-kind="title"] .title-3d-picker{
+ appearance:none;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.42em;
+ margin:0;padding:0 .55em;min-height:44px;min-width:6.25rem;width:6.25rem;justify-content:flex-end;border:0;border-radius:0;
+ background:transparent;color:#e5caee;text-shadow:0 1px 4px #130a1b;
+ box-shadow:none;text-transform:none;font:550 .77rem/1.1 system-ui;
+}
+body #game #sheet[data-kind="title"] .title-3d-picker:is(:hover,:focus-visible){background:#f9ddff1a}
+body #game #sheet[data-kind="title"] .title-3d-picker:focus-visible{outline:2px solid #e8cfff;outline-offset:-2px}
+body #game #sheet[data-kind="title"] .title-3d-picker .title-3d-swatch{
+ display:block;width:.64em;height:.64em;flex:none;border:1px solid currentColor;transform:rotate(45deg);
+ box-shadow:inset 0 0 0 1px #170e21;background:#cc9bef;
+}
+#sheet:has(h1[data-material="chrome"]) .title-3d-picker .title-3d-swatch{background:#dbe5ed}
+#sheet:has(h1[data-material="glass"]) .title-3d-picker .title-3d-swatch{background:#f7d8f6}
+body #game #sheet[data-kind="title"] h1.title-3d-heading{
+ box-sizing:border-box;position:relative;display:grid;align-items:center;
+ width:min(100%,25rem);aspect-ratio:2.4;margin:.12rem 0 0;isolation:isolate;
+}
+body #game #sheet[data-kind="title"] h1.title-3d-heading .title-3d-fallback{
+ display:block;color:inherit;text-wrap:balance;font-style:normal;
+}
+body #game #sheet[data-kind="title"] h1.title-3d-heading[data-material] .title-3d-fallback,
+.title-3d-status{
+ position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);
+}
+.title-3d-art{
+ position:absolute;display:block;width:100%;height:100%;inset:0;object-fit:contain;object-position:left center;
+ pointer-events:none;transform-origin:42% 60%;animation:title-3d-idle 6s ease-in-out infinite;
+}
+@keyframes title-3d-idle{
+ 0%,100%{transform:translateY(0) rotate(-.14deg);filter:brightness(1)}
+ 50%{transform:translateY(-2px) rotate(.23deg);filter:brightness(1.075)}
+}
+body.still .title-3d-art{animation:none}
+@media (prefers-reduced-motion:reduce){.title-3d-art{animation:none}}
+body #game #sheet[data-kind="title"] #actions{
+ gap:0;margin-top:.93rem;border:1px solid #a48ab0;
+ box-shadow:0 12px 26px #0e051363;background:#2c1e39e8;grid-template-columns:1.52fr 1fr;
+}
+body #game #sheet[data-kind="title"] #actions :is(.title-primary,.title-chapters){
+ min-height:48px;border-radius:0;margin:0;
+}
+body #game #sheet[data-kind="title"] #actions .title-primary{
+ background:linear-gradient(120deg,#f9edea,#e2c6ec);border:0;color:#2a1b36;box-shadow:none;
+}
+body #game #sheet[data-kind="title"] #actions .title-primary:hover{background:#fff1f7}
+body #game #sheet[data-kind="title"] #actions .title-chapters{
+ background:#362442;border:0;border-left:1px solid #a48ab0;box-shadow:none;
+}
+body #game #sheet[data-kind="title"] #actions .title-chapters:hover{background:#50385c}
+body #game #sheet[data-kind="title"] #actions .title-utility{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;flex-wrap:nowrap;
+ width:100%;padding:0;margin:0;border-top:1px solid #9a7ca6;
+}
+body #game #sheet[data-kind="title"] #actions .title-utility button{
+ min-height:44px;display:flex;place-items:unset;align-items:center;justify-content:center;gap:.3em;
+ width:100%;min-width:0;margin:0;padding:0 .18em;color:#f0e2f2;border-radius:0;border:0;
+ font-size:clamp(.65rem,1.05vw,.79rem);white-space:nowrap;
+}
+body #game #sheet[data-kind="title"] #actions .title-utility button+button{border-left:1px solid #96779b58}
+body #game #sheet[data-kind="title"] #actions .title-utility button:is(:hover,:focus-visible){background:#efd7ff1c}
+body #game #sheet[data-kind="title"] #actions button:focus-visible{
+ position:relative;z-index:1;outline:2px solid #f1d8ff;outline-offset:-3px;
+}
+body #game #sheet[data-kind="title"] #actions .title-primary:focus-visible{outline-color:#482851}
+@media (orientation:portrait) and (max-width:440px){
+ body #game #sheet[data-kind="title"] #actions .title-utility button{font-size:.72rem}
+}
+@media (orientation:landscape) and (max-height:485px){
+ body #game #sheet[data-kind="title"] #actions{margin-top:.53rem}
+ body #game #sheet[data-kind="title"] #actions :is(.title-primary,.title-chapters){min-height:44px}
+}
+@media (orientation:landscape) and (max-height:320px){
+ body #game #sheet[data-kind="title"] h1.title-3d-heading{width:min(100%,12.75rem);aspect-ratio:2.4}
+ body #game #sheet[data-kind="title"] #actions .title-utility button{font-size:.61rem;gap:.22em;padding-inline:0}
+ body #game #sheet[data-kind="title"] #actions .title-utility button svg{width:12px;height:12px}
+ body #game #sheet[data-kind="title"] .title-3d-picker{font-size:.69rem}
+}
+@media (orientation:landscape) and (max-height:320px){
+ body #game #sheet[data-kind="title"] p{
+  position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);margin:0;
+ }
+}
+.title-3d-picker .title-3d-arrow{
+ display:block;width:.42em;height:.42em;flex:none;margin-inline-start:.18em;
+ border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);
+}
