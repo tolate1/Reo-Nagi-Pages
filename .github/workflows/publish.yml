@@ -180,6 +180,24 @@ jobs:
           grep -Fq 'second-place:last-whistle:chapter-1:v1' public/last-whistle/game.js
           grep -Fq 'game.js?v=44' public/index.html
 
+      - name: Serve Last Whistle at the project URL
+        run: |
+          set -euo pipefail
+          test ! -e public/v44
+          mkdir public/v44
+          find public -mindepth 1 -maxdepth 1 ! -name last-whistle ! -name v44 ! -name .nojekyll -exec mv -t public/v44 -- {} +
+          # Keep the canonical URL in the address bar; resources come from the existing Last Whistle build.
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('public/last-whistle/index.html').read_bytes()
+          assert source.count(b'<head>') == 1 and b'<base ' not in source
+          Path('public/index.html').write_bytes(source.replace(b'<head>', b'<head><base href="./last-whistle/">', 1))
+          PY
+          grep -Fq 'game.js?v=44' public/v44/index.html
+          grep -Fq 'menu-covers-v1.js?v=exact-pose-7' public/index.html
+          grep -Fq '<base href="./last-whistle/">' public/index.html
+          ! grep -Fq 'menu-title-3d' public/index.html
+
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
