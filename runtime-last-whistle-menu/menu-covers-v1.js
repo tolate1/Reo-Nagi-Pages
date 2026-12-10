@@ -39,6 +39,42 @@
   deck.append(scene,cast);
   stage.append(deck);
   stage.classList.add('has-fixed-cover');
+  // Render the approved plates at their original dimensions. Color-only filtering
+  // respects both the existing alpha silhouette and high-contrast anime linework.
+  function cleanPlate(img) {
+    const output = document.createElement('canvas');
+    const w = output.width = img.naturalWidth, h = output.height = img.naturalHeight;
+    try {
+      const ctx = output.getContext('2d',{willReadFrequently:true});
+      if(!ctx || !w || !h) return img;
+      ctx.drawImage(img,0,0);
+      const pixels = ctx.getImageData(0,0,w,h), dst = pixels.data;
+      const src = new Uint8ClampedArray(dst);
+      const row = 4*w;
+      const offsets = [-4,4,-row,row,-row-4,-row+4,row-4,row+4];
+      for(let y=1;y<h-1;y++) for(let x=1,i=y*row+4;x<w-1;x++,i+=4) {
+        // Never change transparent edges or their straight-alpha RGB.
+        if(src[i+3]!==255 || src[i-1]!==255 || src[i+7]!==255 ||
+           src[i-row+3]!==255 || src[i+row+3]!==255) continue;
+        const r=src[i],g=src[i+1],b=src[i+2];
+        let wr=r*14,wg=g*14,wb=b*14,total=14;
+        for(let k=0;k<8;k++) {
+          const j=i+offsets[k];
+          if(src[j+3]!==255) continue;
+          const distance=Math.max(Math.abs(r-src[j]),Math.abs(g-src[j+1]),Math.abs(b-src[j+2]));
+          if(distance>21) continue;
+          const weight=(22-distance)*(k<4?.46:.24);
+          total+=weight;
+          wr+=src[j]*weight; wg+=src[j+1]*weight; wb+=src[j+2]*weight;
+        }
+        dst[i]=wr/total;dst[i+1]=wg/total;dst[i+2]=wb/total;
+      }
+      ctx.putImageData(pixels,0,0);
+      output.className=img.className;
+      output.setAttribute('aria-hidden','true');
+      return output;
+    } catch { return img; }
+  }
   const cache = new Map();
   function predecode(id) {
     if (cache.has(id)) return cache.get(id);
@@ -46,8 +82,8 @@
     img.alt = '';
     img.className = 'fixed-cover-actor';
     img.decoding = 'async';
-    img.src = 'assets/menu-cast-clean/cast-' + id + '.webp';
-    const promise = img.decode().then(() => img).catch(() => {cache.delete(id); return null;});
+    img.src = 'assets/menu-cutouts/cast-' + id + '.webp';
+    const promise = img.decode().then(() => cleanPlate(img)).catch(() => {cache.delete(id); return null;});
     cache.set(id,promise);
     return promise;
   }
@@ -103,11 +139,7 @@
     const outFade = outgoing && !still() ? await fade(outgoing,[{opacity:1},{opacity:0}],245) : null;
     if (token !== epoch) return;
     if (!visible()) {outFade?.cancel();busy=false;schedule();return;}
-    const plate = document.createElement('div');
-    plate.className = 'fixed-cover-plate';
-    plate.dataset.pose = id;
-    plate.append(decoded);
-    cast.replaceChildren(plate);
+    cast.replaceChildren(decoded);
     const mood = nextMood();
     if (!outgoing || still()) lighting.classList.add('immediate');
     deck.dataset.mood = lastMood = mood;
@@ -121,7 +153,7 @@
         {opacity:.96,clipPath:'polygon(0 0,0 0,0 100%,0 100%)'},
         {opacity:1,clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}
       ] : [{opacity:0},{opacity:1}];
-      const inFade = await fade(plate,reveal,mode==='shutter'?380:410);
+      const inFade = await fade(decoded,reveal,mode==='shutter'?380:410);
       inFade.cancel();
     }
     if (token !== epoch) return;
