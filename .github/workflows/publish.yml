@@ -150,7 +150,16 @@ jobs:
           for n in 01 02 04 05 06 07 08; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
           test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
           node --check public/last-whistle/menu-covers-v1.js
-          grep -Fq 'menu-covers-v1.js?v=edge-1' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.js?v=still-stage-2' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.css?v=still-stage-2' public/last-whistle/index.html
+          grep -Fq "assets/menu-portraits/" public/last-whistle/menu-covers-v1.js
+          (cd public/last-whistle && sha256sum --check <<'ART'
+          a649663d365b8d5473a3b0421908697302dd032792806f47fee9c3af0cc4a22c  assets/menu-violet-glass.webp
+          253c73abf90ad6390f91b2a686011584ae6ea66049cc27db06addaddda5c4902  assets/menu-portraits/nagi.webp
+          a0da04624d17e28f2983df0400ff41a88f63b7a9bce4fead9e71963e25ea741e  assets/menu-portraits/reo.webp
+          70c0d4e4bda6ee31238847edd8d90fc30502386674ebf50c9ee689c6163503d4  assets/menu-portraits/reo-casual.webp
+          ART
+          )
           grep -Fq 'menu-interface-v1.css' public/last-whistle/index.html
           test -s public/last-whistle/menu-interface-v1.css
           node --check public/last-whistle/game.js
