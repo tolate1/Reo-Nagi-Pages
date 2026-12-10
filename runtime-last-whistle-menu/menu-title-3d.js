@@ -7,7 +7,7 @@
   {id:'glass',name:'Стекло'}
  ];
  const key='second-place:last-whistle:title-material:v1';
- const assetURL=id=>'assets/title-3d/'+id+'.webp?v=blender-idle-1';
+ const assetURL=id=>'assets/title-3d/'+id+'.webp?v=blender-reference-2';
  const byId=id=>styles.findIndex(x=>x.id===id);
  let current=0;
  try{current=Math.max(0,byId(localStorage.getItem(key)));}catch{}
