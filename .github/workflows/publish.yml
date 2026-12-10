@@ -138,6 +138,19 @@ jobs:
           grep -Fq 'game.js?v=44' public/index.html
           for script in public/last-whistle/*.js; do node --check "$script"; done
 
+          # Install the approved cover artwork only; do not change game data or the root v44.
+          test -s runtime-last-whistle-menu/index.html
+          git ls-files -s -- runtime-last-whistle-menu | while read -r mode sha stage file; do
+            test "$mode" = 100644
+            test "$(git hash-object "$file")" = "$sha"
+          done
+          cp -a runtime-last-whistle-menu/. public/last-whistle/
+          grep -Fq 'menu-covers-v1.js' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.css' public/last-whistle/index.html
+          for n in 01 02 04 05; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
+          test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
+          node --check public/last-whistle/menu-covers-v1.js
+
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4
         with:
