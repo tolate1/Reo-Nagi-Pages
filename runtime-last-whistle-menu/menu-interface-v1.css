@@ -1,0 +1,78 @@
+/* Title and chapter chooser only. The art has its own layer. */
+body #game #overlay:has(#sheet[data-kind="title"]){background:linear-gradient(90deg,#140d1eea 0%,#140d1ed1 23%,#140d1e53 46%,transparent 65%)}
+body #game #sheet[data-kind="title"]{width:min(27rem,38vw);color:#fff7ee;text-shadow:0 2px 14px #150c20a6}
+body #game #sheet[data-kind="title"] .eyebrow{color:#ead8ef;letter-spacing:.27em;font-weight:650}
+body #game #sheet[data-kind="title"] h1{font-family:Georgia,"Times New Roman",serif;color:#fff4e8;font-weight:400}
+body #game #sheet[data-kind="title"] p{font-size:.83rem;color:#e5d6e8;letter-spacing:.025em;line-height:1.35}
+body #game #sheet[data-kind="title"] #actions{width:min(100%,25rem);grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);display:grid;gap:8px;margin-top:1.2rem}
+body #game #sheet[data-kind="title"] #actions :is(.title-primary,.title-chapters){
+ display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:0;width:auto;border-radius:10px;padding:7px 10px;
+ line-height:1.14;font:650 clamp(.82rem,1.05vw,1rem)/1.14 system-ui;
+}
+body #game #sheet[data-kind="title"] #actions .title-primary{
+ color:#30233b;background:linear-gradient(155deg,#fff1dd,#dec4e4);border:1px solid #fff4ea;text-shadow:none;
+ box-shadow:0 5px 25px #0e061264,inset 0 1px #fff;
+}
+body #game #sheet[data-kind="title"] #actions .title-primary:hover{background:#fff2e5}
+body #game #sheet[data-kind="title"] #actions .title-primary:after{width:7px;height:7px;opacity:.72;margin:0}
+body #game #sheet[data-kind="title"] #actions .title-chapters{color:#f8edfa;background:#34243de8;border:1px solid #ac8fbcbd;box-shadow:inset 0 1px #efd2ff1d}
+body #game #sheet[data-kind="title"] #actions .title-chapters:hover{background:#574061}
+body #game #sheet[data-kind="title"] #actions .title-utility{display:flex;grid-column:1/-1;flex-wrap:wrap;width:100%;margin:1px 0 0;padding:4px 0 0;gap:2px 5px;border-top:1px solid #cbaadd4f}
+body #game #sheet[data-kind="title"] #actions .title-utility button{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-width:44px;min-height:44px;
+ padding:0 6px;border:0;border-radius:7px;color:#eddfef;font:550 .77rem/1.1 system-ui;
+}
+body #game #sheet[data-kind="title"] #actions :is(.title-utility button,.title-chapters) svg{width:17px;height:17px;flex:none}
+body #game #sheet[data-kind="title"] #actions button:focus-visible{outline:2px solid #ffebff;outline-offset:2px}
+#quick-start[data-kind]{
+ box-sizing:border-box;width:min(34rem,calc(100vw - 20px));max-height:calc(100dvh - 18px);overflow:auto;
+ padding:clamp(10px,2.7vw,22px);border:1px solid #a68bb1;border-radius:17px;color:#fff5ee;
+ background:linear-gradient(145deg,#33263e,#211927 75%);box-shadow:0 22px 74px #120b18ce;
+}
+#quick-start[data-kind] #quick-title{font:400 clamp(1.33rem,4vw,2rem)/1.06 Georgia,serif;color:#fff0df}
+#quick-start[data-kind] #quick-info{font:480 .82rem/1.35 system-ui;color:#e4d7e9;max-width:48ch}
+#quick-start[data-kind] #quick-back{background:#392b43;border-color:#857091;padding-inline:12px}
+#quick-start[data-kind] #quick-options button{background:#3a2d46;border-color:#82698f;color:#f8effa;text-wrap:pretty}
+#quick-start[data-kind] #quick-options button:hover{background:#584167;border-color:#d6b7e5}
+#quick-start[data-kind] button:focus-visible{outline:2px solid #f6dbff;outline-offset:-3px}
+#quick-start[data-kind="chapters"] #quick-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#quick-start[data-kind="chapters"] #quick-options button{
+ display:grid;align-content:center;justify-items:start;gap:2px;min-height:66px;min-width:44px;padding:6px 11px;text-align:left;border-radius:10px;
+ white-space:normal;overflow-wrap:anywhere;
+}
+#quick-start[data-kind="chapters"] #quick-options button span{font:700 .65rem/1.25 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d9bce3}
+#quick-start[data-kind="chapters"] #quick-options button strong{font:600 .92rem/1.2 system-ui;color:#fff2e9}
+#quick-start[data-kind="chapters"] #quick-options button[data-saved-chapter="true"]{border-color:#e4c4e7;background:#543d60}
+@media (orientation:portrait) and (max-width:630px){
+ body #game #overlay:has(#sheet[data-kind="title"]){background:linear-gradient(0deg,#170e21 0%,#170e21ed 22%,#170e2154 45%,transparent 63%)}
+ body #game #sheet[data-kind="title"]{width:min(100%,22rem)}
+ body #game #sheet[data-kind="title"] #actions{margin-top:.7rem;gap:5px}
+ body #game #sheet[data-kind="title"] #actions :is(.title-primary,.title-chapters){min-height:44px}
+}
+@media (orientation:landscape) and (max-height:485px){
+ body #game #sheet[data-kind="title"]{width:min(42vw,24rem)}
+ body #game #sheet[data-kind="title"] #actions{margin-top:.62rem;gap:5px}
+ body #game #sheet[data-kind="title"] #actions :is(.title-primary,.title-chapters){min-height:44px}
+ #quick-start[data-kind="chapters"]{width:min(34rem,calc(100vw - 16px));padding:8px 13px}
+ #quick-start[data-kind="chapters"] #quick-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #quick-start[data-kind="chapters"] #quick-options button{min-height:48px;padding:5px 8px}
+ #quick-start[data-kind] #quick-info{margin:.28rem 0 .45rem}
+}
+@media (orientation:landscape) and (max-height:320px){
+ body #game #sheet[data-kind="title"] h1{font-size:clamp(1.54rem,4.2vw,2.45rem);margin-top:.24rem}
+ body #game #sheet[data-kind="title"] #actions .title-utility button{padding-inline:3px;font-size:.7rem}
+ body #game #sheet[data-kind="title"] p{font-size:.73rem;margin-top:.38rem}
+}
+/* Override the legacy chapter-strip layout: primary and chapters share one row. */
+body #game #sheet[data-kind="title"] #actions .title-chapters{grid-column:auto}
+body #game #sheet[data-kind="title"] #actions button:focus-visible{outline:2px solid #e8cfff;outline-offset:3px}
+body #game #sheet[data-kind="title"] #actions .title-chapters{margin-top:0}
+body #game #sheet[data-kind="title"] #actions .title-utility button{box-shadow:none;background:transparent}
+body #game #sheet[data-kind="title"] #actions button:focus-visible{outline:1px solid #e8cfff;outline-offset:3px}
+@media (orientation:landscape) and (max-height:320px){
+ body #game #sheet[data-kind="title"] #actions .title-utility{gap:1px;flex-wrap:nowrap}
+ body #game #sheet[data-kind="title"] #actions .title-utility button{gap:3px;padding-inline:3px;font-size:.64rem;white-space:nowrap}
+ body #game #sheet[data-kind="title"] #actions .title-utility button svg{width:13px;height:13px}
+ #quick-start[data-kind="chapters"] #quick-title{margin:.16rem 0}
+ #quick-start[data-kind="chapters"] #quick-info{margin:.22rem 0 .4rem}
+}

@@ -6,15 +6,18 @@
   const sheet = document.querySelector('#sheet');
   if (!stage || !overlay || !sheet) return;
   const approved = ['01','02','04','05','06','07','08'];
-  const hold = 8300;
+  const hold = 6500;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const deck = document.createElement('div');
   deck.className = 'cover-deck';
   stage.append(deck);
+  const viewport = document.createElement('div');
+  viewport.className = 'cover-window';
+  deck.append(viewport);
   const frames = Array.from({length: 2}, () => {
     const node = document.createElement('div');
     node.className = 'cover-frame';
-    deck.append(node);
+    viewport.append(node);
     return node;
   });
 

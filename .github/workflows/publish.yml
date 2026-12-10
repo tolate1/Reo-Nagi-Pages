@@ -150,6 +150,12 @@ jobs:
           for n in 01 02 04 05 06 07 08; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
           test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
           node --check public/last-whistle/menu-covers-v1.js
+          grep -Fq 'menu-covers-v1.js?v=edge-1' public/last-whistle/index.html
+          grep -Fq 'menu-interface-v1.css' public/last-whistle/index.html
+          test -s public/last-whistle/menu-interface-v1.css
+          node --check public/last-whistle/game.js
+          grep -Fq 'second-place:last-whistle:chapter-1:v1' public/last-whistle/game.js
+          grep -Fq 'game.js?v=44' public/index.html
 
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v4

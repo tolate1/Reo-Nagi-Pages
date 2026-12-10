@@ -15,3 +15,38 @@
 }
 body.still #cover-stage .cover-frame,body.still #cover-stage .cover-frame img{animation:none}
 @media(prefers-reduced-motion:reduce){#cover-stage .cover-frame,#cover-stage .cover-frame img{animation:none}}
+
+/* A fixed glass lip sits above the moving covers. Clip all scene art to the
+   common opening so each original raster's baked-in edge stays out of view. */
+#cover-stage .cover-deck{
+ --edge-top:64.2%;
+ --edge-bottom:49.6%;
+ background:radial-gradient(ellipse at 68% 32%,#35164d 0%,#230c38 31%,#170821 62%,#100616 100%);
+}
+#cover-stage .cover-window{
+ position:absolute;inset:0;isolation:isolate;
+ clip-path:polygon(var(--edge-top) 0,100% 0,100% 100%,var(--edge-bottom) 100%);
+}
+#cover-stage .cover-deck::after{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ clip-path:polygon(calc(var(--edge-top) - .45%) 0,calc(var(--edge-top) + .2%) 0,
+                   calc(var(--edge-bottom) + .2%) 100%,calc(var(--edge-bottom) - .45%) 100%);
+ background:linear-gradient(180deg,#c59df466 0%,#8759cc97 18%,#ab81e5c4 48%,#8053b575 74%,#4c286544 100%);
+}
+@media (orientation:landscape) and (max-aspect-ratio:3/2){
+ #cover-stage .cover-deck{--edge-top:67%;--edge-bottom:47%}
+}
+@media (orientation:portrait) and (max-width:630px){
+ /* Keep both faces when the browser crops either side of the scene. */
+ #cover-stage .cover-window{clip-path:polygon(17% 0,100% 0,100% 100%,0 100%,0 42%)}
+ #cover-stage .cover-deck::after{display:none}
+}
+
+@media (orientation:landscape){
+ #cover-stage .cover-frame img[src$="cover-02.webp"]{translate:4.5% 0}
+ #cover-stage .cover-frame img[src$="cover-04.webp"]{translate:2.5% 0}
+}
+@media (orientation:landscape) and (max-aspect-ratio:3/2){
+ #cover-stage .cover-deck{--edge-top:68.5%}
+ #cover-stage .cover-frame img[src$="cover-02.webp"]{translate:6% 0}
+}
