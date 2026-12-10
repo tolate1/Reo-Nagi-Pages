@@ -1,4 +1,4 @@
-/* The title stage is immutable. Only transparent character plates transition. */
+/* Menu light and architecture are static; only the approved cast alpha plates rotate. */
 (() => {
   'use strict';
   const stage = document.querySelector('#cover-stage');
@@ -8,29 +8,24 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => motion.matches || document.body.classList.contains('still');
   const hold = 6500;
-  // All of these use the same school plate; no opaque cover enters the carousel.
-  const cards = [
-    {id:'duo', cast:['nagi','reo']},
-    {id:'after-class', cast:['nagi','reo-casual']},
-    {id:'reo-front', cast:['reo','nagi']}
-  ];
+  const cards = ['01','02','04','05','06','07','08'];
   const deck = Object.assign(document.createElement('div'),{className:'fixed-cover'});
-  const window = Object.assign(document.createElement('div'),{className:'fixed-cover-window'});
-  const glass = stage.querySelector('.cover-glass');
-  deck.append(window);
-  // Move, rather than duplicate, the original backdrop. Its position and pixels never animate.
-  window.append(glass);
+  const scene = Object.assign(document.createElement('div'),{className:'fixed-cover-window'});
+  scene.append(stage.querySelector('.cover-glass'));
+  const cast = Object.assign(document.createElement('div'),{className:'fixed-cover-cast'});
+  deck.append(scene,cast);
   stage.append(deck);
   stage.classList.add('has-fixed-cover');
-  const load = new Map();
-  function portrait(name) {
-    if (load.has(name)) return load.get(name);
+  const cache = new Map();
+  function predecode(id) {
+    if (cache.has(id)) return cache.get(id);
     const img = new Image();
     img.alt = '';
+    img.className = 'fixed-cover-actor';
     img.decoding = 'async';
-    img.src = 'assets/menu-portraits/' + name + '.webp';
-    const promise = img.decode().then(() => img).catch(() => {load.delete(name); return null;});
-    load.set(name,promise);
+    img.src = 'assets/menu-cutouts/cast-' + id + '.webp';
+    const promise = img.decode().then(() => img).catch(() => {cache.delete(id); return null;});
+    cache.set(id,promise);
     return promise;
   }
   let bag = [], last = '', timer = 0, active = false, epoch = 0, current = null, busy = false;
@@ -40,7 +35,7 @@
       const j = Math.floor(Math.random()*(i+1));
       [pool[i],pool[j]]=[pool[j],pool[i]];
     }
-    if(pool[0].id===last) pool.push(pool.shift());
+    if(pool[0]===last) pool.push(pool.shift());
     return pool;
   }
   const visible = () => active && !document.hidden;
@@ -48,43 +43,35 @@
     clearTimeout(timer);
     if (!visible() || busy || (current && still())) return;
     if (!bag.length) bag = shuffled();
-    if (current) bag[0].cast.forEach(portrait);
+    if (current) predecode(bag[0]);
     timer = setTimeout(show,ms);
   }
-  const waitOn = async jobs => {await Promise.allSettled(jobs.map(animation => animation.finished));};
-  function fade(node,keyframes,duration) {
-    return node.animate(keyframes,{duration,easing:'ease-in-out',fill:'both'});
+  async function fade(node,keyframes,duration) {
+    const anim = node.animate(keyframes,{duration,easing:'ease-in-out',fill:'both'});
+    try {await anim.finished;} catch {}
+    return anim;
   }
   async function show() {
     if (!visible() || busy || (current && still())) return;
-    const token = epoch, card = bag[0];
+    const token = epoch, id = bag[0];
     busy = true;
-    const decoded = await Promise.all(card.cast.map(portrait));
+    const decoded = await predecode(id);
     if (token !== epoch) return;
     if (!visible() || (current && still())) {busy = false; schedule(); return;}
-    if(decoded.some(img=>!img)) {busy = false; bag.shift(); schedule(1500); return;}
-    const slots = ['near','far'];
-    const retiring = Array.from(window.querySelectorAll('.fixed-cover-actor')).filter(node => card.cast[slots.indexOf(node.dataset.slot)] !== node.dataset.actor);
-    if (!still()) await waitOn(retiring.map(node=>fade(node,[{opacity:1},{opacity:0}],260)));
+    if(!decoded) {busy = false; bag.shift(); schedule(1500); return;}
+    const outgoing = cast.firstElementChild;
+    const outFade = outgoing && !still() ? await fade(outgoing,[{opacity:1},{opacity:0}],245) : null;
     if (token !== epoch) return;
-    if (!visible()) {retiring.forEach(n=>n.getAnimations().forEach(a=>a.cancel()));busy=false;schedule();return;}
-    retiring.forEach(node=>node.remove());
-    const entering = [];
-    slots.forEach((slot,i) => {
-      if(window.querySelector('[data-slot="'+slot+'"]')) return;
-      const actor = decoded[i].cloneNode();
-      actor.className = 'fixed-cover-actor';
-      actor.dataset.slot = slot;
-      actor.dataset.actor = card.cast[i];
-      window.append(actor);
-      entering.push(actor);
-    });
-    deck.dataset.cover = card.id;
-    current = last = card.id;
+    if (!visible()) {outFade?.cancel();busy=false;schedule();return;}
+    cast.replaceChildren(decoded);
+    deck.dataset.cover = id;
+    current = last = id;
     bag.shift();
-    if (!still()) await waitOn(entering.map(node=>fade(node,[{opacity:0},{opacity:1}],410)));
+    if (!still()) {
+      const inFade = await fade(decoded,[{opacity:0},{opacity:1}],410);
+      inFade.cancel();
+    }
     if (token !== epoch) return;
-    entering.forEach(n=>n.getAnimations().forEach(a=>a.cancel()));
     busy = false;
     schedule();
   }
@@ -97,11 +84,12 @@
       clearTimeout(timer);
       current=null;
       delete deck.dataset.cover;
-      window.querySelectorAll('.fixed-cover-actor').forEach(node=>node.remove());
+      cast.getAnimations({subtree:true}).forEach(a=>a.cancel());
+      cast.replaceChildren();
       bag=shuffled();
       if(active) schedule(0);
     } else if (active) {
-      if(still()) deck.getAnimations({subtree:true}).forEach(a=>a.finish());
+      if(still()) cast.getAnimations({subtree:true}).forEach(a=>a.finish());
       schedule(current?hold:0);
     }
   }
