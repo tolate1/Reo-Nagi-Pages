@@ -9,6 +9,12 @@
   const still = () => motion.matches || document.body.classList.contains('still');
   const interval = 7000;
   const moods = ['violet','rain','blue','amber'];
+  const motions = ['glass','breath','shutter'];
+  let lastMotion = '', motionBag = [];
+  function nextMotion(){
+    if(!motionBag.length) motionBag = shuffled(motions,lastMotion);
+    return lastMotion = motionBag.shift();
+  }
   const clock = () => performance.now();
   let startedAt = 0, lastMood = '', moodBag = [];
   function nextMood(){
@@ -78,8 +84,9 @@
     if(!decoded) {busy = false; bag.shift(); schedule(1500); return;}
     const outgoing = cast.firstElementChild;
     startedAt = clock();
-    const mode = deck.dataset.motion || 'glass';
-    if (outgoing && !still()){
+    const mode = outgoing && !still() ? nextMotion() : null;
+    if (mode) {
+      deck.dataset.motion = mode;
       if(mode==='glass') sweep.animate([
         {transform:'translateX(-35%)',opacity:0},
         {transform:'translateX(-12%)',opacity:.55,offset:.24},
@@ -93,7 +100,7 @@
         {transform:'translateX(82%)',opacity:0}
       ],{duration:535,easing:'cubic-bezier(.3,.04,.35,1)'});
     }
-    const outFade = outgoing && !still() ? await fade(outgoing,[{opacity:1},{opacity:0}],mode==='shutter'?150:245) : null;
+    const outFade = outgoing && !still() ? await fade(outgoing,[{opacity:1},{opacity:0}],245) : null;
     if (token !== epoch) return;
     if (!visible()) {outFade?.cancel();busy=false;schedule();return;}
     cast.replaceChildren(decoded);
@@ -127,11 +134,13 @@
       current=null;
       delete deck.dataset.cover;
       delete deck.dataset.mood;
+      delete deck.dataset.motion;
       scene.getAnimations({subtree:true}).forEach(a=>a.cancel());
       cast.getAnimations({subtree:true}).forEach(a=>a.cancel());
       cast.replaceChildren();
       bag=shuffled();
       moodBag=shuffled(moods,lastMood);
+      motionBag=shuffled(motions,lastMotion);
       if(active) schedule(0);
     } else if (active) {
       if(still()) {
