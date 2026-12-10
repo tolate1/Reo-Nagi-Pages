@@ -46,7 +46,7 @@
     img.alt = '';
     img.className = 'fixed-cover-actor';
     img.decoding = 'async';
-    img.src = 'assets/menu-cutouts/cast-' + id + '.webp';
+    img.src = 'assets/menu-cast-clean/cast-' + id + '.webp';
     const promise = img.decode().then(() => img).catch(() => {cache.delete(id); return null;});
     cache.set(id,promise);
     return promise;
@@ -103,7 +103,11 @@
     const outFade = outgoing && !still() ? await fade(outgoing,[{opacity:1},{opacity:0}],245) : null;
     if (token !== epoch) return;
     if (!visible()) {outFade?.cancel();busy=false;schedule();return;}
-    cast.replaceChildren(decoded);
+    const plate = document.createElement('div');
+    plate.className = 'fixed-cover-plate';
+    plate.dataset.pose = id;
+    plate.append(decoded);
+    cast.replaceChildren(plate);
     const mood = nextMood();
     if (!outgoing || still()) lighting.classList.add('immediate');
     deck.dataset.mood = lastMood = mood;
@@ -117,7 +121,7 @@
         {opacity:.96,clipPath:'polygon(0 0,0 0,0 100%,0 100%)'},
         {opacity:1,clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}
       ] : [{opacity:0},{opacity:1}];
-      const inFade = await fade(decoded,reveal,mode==='shutter'?380:410);
+      const inFade = await fade(plate,reveal,mode==='shutter'?380:410);
       inFade.cancel();
     }
     if (token !== epoch) return;

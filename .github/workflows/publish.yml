@@ -150,9 +150,9 @@ jobs:
           for n in 01 02 04 05 06 07 08; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
           test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
           node --check public/last-whistle/menu-covers-v1.js
-          grep -Fq 'menu-covers-v1.js?v=random-motion-5' public/last-whistle/index.html
-          grep -Fq 'menu-covers-v1.css?v=random-motion-5' public/last-whistle/index.html
-          grep -Fq "assets/menu-cutouts/" public/last-whistle/menu-covers-v1.js
+          grep -Fq 'menu-covers-v1.js?v=clean-cast-6' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.css?v=clean-cast-6' public/last-whistle/index.html
+          grep -Fq "assets/menu-cast-clean/" public/last-whistle/menu-covers-v1.js
           (cd public/last-whistle && sha256sum --check <<'ART'
           a649663d365b8d5473a3b0421908697302dd032792806f47fee9c3af0cc4a22c  assets/menu-violet-glass.webp
           253c73abf90ad6390f91b2a686011584ae6ea66049cc27db06addaddda5c4902  assets/menu-portraits/nagi.webp
@@ -165,6 +165,13 @@ jobs:
           640ade2db249b9f1d9a66b923e14c17603dfb20bd95f7051052741dcdbffad8d  assets/menu-cutouts/cast-06.webp
           417202fa0d0f1af590f89b223c29d811597272019613df0850f5147f86cac0ad  assets/menu-cutouts/cast-07.webp
           66f18ac08958d11081e265596394405a2e93dd89098ef251d4d6828b009dc981  assets/menu-cutouts/cast-08.webp
+          0f83d7a1efec5a45d78f4bf866416b8c04203e78a6f17d1345f585b0e6e2bc20  assets/menu-cast-clean/cast-02.webp
+          198d654f870a6359960fb4596258110dea4276f57010d434a9f56d3af5299a72  assets/menu-cast-clean/cast-07.webp
+          1a18475e33b8f91c7078e6b6d5156f049ce49002dc1c52a764605d52cc1e6b16  assets/menu-cast-clean/cast-04.webp
+          728297707f50e7ad8c7e485f9812610b8562edfe2bd8789c0fe8c823081e29a7  assets/menu-cast-clean/cast-06.webp
+          78630f707027bf410d250812c644c6f4156e9a072ece2c81c5a6fff4b20fd7af  assets/menu-cast-clean/cast-01.webp
+          8485fbdd911bff0bc2324ea427ecf7b1750f7c8d2f2b5240257a2d9d17f3f641  assets/menu-cast-clean/cast-05.webp
+          f2e1174a64058f6c6f9ecd31939e5f14a5bc9d555e22f9e62d549c204468c5be  assets/menu-cast-clean/cast-08.webp
           ART
           )
           grep -Fq 'menu-interface-v1.css' public/last-whistle/index.html
