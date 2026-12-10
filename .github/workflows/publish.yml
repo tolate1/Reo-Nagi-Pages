@@ -147,7 +147,7 @@ jobs:
           cp -a runtime-last-whistle-menu/. public/last-whistle/
           grep -Fq 'menu-covers-v1.js' public/last-whistle/index.html
           grep -Fq 'menu-covers-v1.css' public/last-whistle/index.html
-          for n in 01 02 04 05; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
+          for n in 01 02 04 05 06 07 08; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
           test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
           node --check public/last-whistle/menu-covers-v1.js
 

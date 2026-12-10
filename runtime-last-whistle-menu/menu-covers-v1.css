@@ -6,12 +6,12 @@
 #cover-stage .cover-frame.is-next{z-index:2;animation:cover-reveal 1520ms cubic-bezier(.36,0,.24,1) both}
 #cover-stage .cover-frame.is-first{animation-duration:470ms}
 #cover-stage .cover-frame.is-moving img{animation:cover-breathe 12s cubic-bezier(.24,.25,.5,1) both}
-#cover-stage .cover-deck:not([data-playing="true"]) .cover-frame img{animation-play-state:paused}
+#cover-stage .cover-deck:not([data-playing="true"]) .cover-frame, #cover-stage .cover-deck:not([data-playing="true"]) .cover-frame img{animation-play-state:paused}
 @keyframes cover-reveal{from{opacity:0}to{opacity:1}}
 @keyframes cover-breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
 @media (orientation:portrait) and (max-width:630px){
  #cover-stage .cover-frame img{object-position:right top}
- #cover-stage .cover-frame img[src$="cover-02.webp"]{object-position:88% top}
+ #cover-stage .cover-frame img:is([src$="cover-02.webp"],[src$="cover-06.webp"]){object-position:88% top}
 }
 body.still #cover-stage .cover-frame,body.still #cover-stage .cover-frame img{animation:none}
 @media(prefers-reduced-motion:reduce){#cover-stage .cover-frame,#cover-stage .cover-frame img{animation:none}}
