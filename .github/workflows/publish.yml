@@ -176,13 +176,14 @@ jobs:
           )
           grep -Fq 'menu-interface-v1.css' public/last-whistle/index.html
           test -s public/last-whistle/menu-interface-v1.css
-          grep -Fq 'menu-title-3d.css?v=blender-idle-1' public/last-whistle/index.html
-          grep -Fq 'menu-title-3d.js?v=blender-reference-2' public/last-whistle/index.html
+          grep -Fq 'menu-title-3d.css?v=title-imagegen-1' public/last-whistle/index.html
+          grep -Fq 'menu-title-3d.js?v=title-imagegen-1' public/last-whistle/index.html
           node --check public/last-whistle/menu-title-3d.js
           (cd public/last-whistle && sha256sum --check <<'TITLES'
-          a5bc01bba7f1bc495f2cb2d7f96c57cfff914bf9ff86939abbeb6382db1f1f91  assets/title-3d/crystal.webp
-          4cf1ed5a36aa89adb01b2fadb171dab8120e9737c31775f3823d86d0e4a4e2d5  assets/title-3d/chrome.webp
-          dc908b515f6fd37349874f0e0989e6f36dff33aab67a8e8bfde84b232ee2aeb8  assets/title-3d/glass.webp
+          cde64766e495a4ddcf1ef5d4e8fda267bf1080b1ab1cf7dd8ff051c84bfd0dbb  assets/title-compare/whistle.webp
+          c3b215d0a4e55919192f594572d745b149acd7745db8562060744fc842861c38  assets/title-imagegen/iron.webp
+          948ba4422a77b47225492b02fb53648f4b6f42bcfc28c2b2935a1d863a69a170  assets/title-imagegen/ultra.webp
+          5237e5961c3ff26a02b397d046442bd4bdb018ebd774bfb5916126898476b987  assets/title-imagegen/sword.webp
           TITLES
           )
           node --check public/last-whistle/game.js

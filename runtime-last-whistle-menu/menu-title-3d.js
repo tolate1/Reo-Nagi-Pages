@@ -2,12 +2,12 @@
 (() => {
  'use strict';
  const styles=[
-  {id:'crystal',name:'Кристалл'},
-  {id:'chrome',name:'Хром'},
-  {id:'glass',name:'Стекло'}
+  {id:'iron',name:'IRON'},
+  {id:'ultra',name:'ULTRA'},
+  {id:'sword',name:'SWORD'}
  ];
- const key='second-place:last-whistle:title-material:v1';
- const assetURL=id=>'assets/title-3d/'+id+'.webp?v=blender-reference-2';
+ const key='second-place:last-whistle:title-imagegen:v1';
+ const assetURL=id=>'assets/title-imagegen/'+id+'.webp?v=1';
  const byId=id=>styles.findIndex(x=>x.id===id);
  let current=0;
  try{current=Math.max(0,byId(localStorage.getItem(key)));}catch{}
@@ -25,6 +25,13 @@
   if(sheet.dataset.kind!=='title')return;
   const title=sheet.querySelector('h1'),eyebrow=sheet.querySelector('.eyebrow');
   if(!title||!eyebrow)return;
+  const overlay=document.getElementById('overlay');
+  if(!overlay.querySelector('.menu-whistle-prop')){
+   const prop=new Image();prop.className='menu-whistle-prop';prop.alt='';prop.setAttribute('aria-hidden','true');
+   prop.decoding='async';prop.src='assets/title-compare/whistle.webp';overlay.append(prop);
+  }
+  eyebrow.textContent='ПОСЛЕДНИЙ СВИСТОК';
+  title.setAttribute('aria-label','SECOND PLACE');
   title.classList.add('title-3d-heading');
   const fallback=document.createElement('span');
   fallback.className='title-3d-fallback';fallback.textContent=title.textContent.replace(/\s+/g,' ').trim();
