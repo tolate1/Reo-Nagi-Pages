@@ -150,8 +150,8 @@ jobs:
           for n in 01 02 04 05 06 07 08; do test -s "public/last-whistle/assets/menu-covers/cover-${n}.webp"; done
           test ! -e public/last-whistle/assets/menu-covers/cover-03.webp
           node --check public/last-whistle/menu-covers-v1.js
-          grep -Fq 'menu-covers-v1.js?v=original-cast-3' public/last-whistle/index.html
-          grep -Fq 'menu-covers-v1.css?v=original-cast-3' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.js?v=school-light-4' public/last-whistle/index.html
+          grep -Fq 'menu-covers-v1.css?v=school-light-4' public/last-whistle/index.html
           grep -Fq "assets/menu-cutouts/" public/last-whistle/menu-covers-v1.js
           (cd public/last-whistle && sha256sum --check <<'ART'
           a649663d365b8d5473a3b0421908697302dd032792806f47fee9c3af0cc4a22c  assets/menu-violet-glass.webp

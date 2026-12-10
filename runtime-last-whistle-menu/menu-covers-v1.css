@@ -36,3 +36,70 @@
     object-fit:contain;object-position:center bottom;
   }
 }
+
+/* Mood overlays follow the same hallway plate, never the text or the diagonal. */
+#cover-stage .cover-lighting{position:absolute;inset:0;isolation:isolate;pointer-events:none}
+#cover-stage .cover-light-plate{
+  position:absolute;inset:0;opacity:0;overflow:hidden;
+  transition:opacity 650ms cubic-bezier(.25,.66,.3,1);
+}
+#cover-stage .cover-light-plate::before,
+#cover-stage .cover-light-plate::after{content:"";position:absolute;inset:0}
+#cover-stage .cover-light-plate[data-mood="rain"]{
+  background:linear-gradient(102deg,#1720366e,#14314336 73%,#13243f64);
+}
+#cover-stage .cover-light-plate[data-mood="rain"]::before{
+  background:
+    repeating-linear-gradient(102deg, transparent 0 18px,#c4ddf262 19px,transparent 20px 41px),
+    repeating-linear-gradient(105deg, transparent 0 24px,#98d0ed3b 25px,transparent 27px 64px);
+  clip-path:polygon(56% 10%,77% 31%,80% 57%,56% 76%);
+  mask-image:linear-gradient(100deg,#0000 56%,#000 64%,#000a 73%,#0000 80%);
+}
+#cover-stage .cover-light-plate[data-mood="rain"]::after{
+  background:radial-gradient(ellipse at 75% 84%,#56b0dd56,transparent 34%),
+    radial-gradient(ellipse at 77% 18%,#95d0f335,transparent 31%);
+  mix-blend-mode:screen;
+}
+#cover-stage .cover-light-plate[data-mood="blue"]{
+  background:linear-gradient(128deg,#161d597a,#14214f68 58%,#051d4885);
+}
+#cover-stage .cover-light-plate[data-mood="blue"]::before{
+  background:radial-gradient(ellipse at 69% 17%,#627def56,transparent 24%),
+    radial-gradient(ellipse at 91% 84%,#6279ff58,transparent 30%);
+  mix-blend-mode:screen;
+}
+#cover-stage .cover-light-plate[data-mood="amber"]{
+  background:radial-gradient(ellipse at 60% 60%,#e39a7373,transparent 44%),
+    radial-gradient(ellipse at 79% 88%,#f1a57b47,transparent 27%),#4b233a48;
+}
+#cover-stage .cover-light-plate[data-mood="amber"]::before{
+  background:linear-gradient(138deg,transparent 43%,#ffc29a27 55%,#ffe1bf1b 57%,transparent 68%);
+  mix-blend-mode:screen;
+}
+#cover-stage .fixed-cover[data-mood="rain"] [data-mood="rain"],
+#cover-stage .fixed-cover[data-mood="blue"] [data-mood="blue"],
+#cover-stage .fixed-cover[data-mood="amber"] [data-mood="amber"]{opacity:1}
+#cover-stage .cover-lighting.immediate .cover-light-plate{transition:none}
+#cover-stage .cover-light-sweep{
+  position:absolute;inset:0;opacity:0;
+  background:linear-gradient(108deg,transparent 39%,#be91f416 43%,#dcc1f463 45%,#dcc1f418 47%,transparent 51%);
+  mix-blend-mode:screen;
+}
+#cover-stage .fixed-cover[data-motion="breath"] .cover-light-sweep{
+  background:radial-gradient(ellipse at 72% 44%,#141020 0%,#14102055 41%,transparent 70%);
+  mix-blend-mode:multiply;
+}
+#cover-stage .fixed-cover[data-motion="shutter"] .cover-light-sweep{
+  background:linear-gradient(115deg,transparent 43%,#c8baff8a 44%,#dbe5ff38 45%,transparent 48%);
+}
+@media (orientation:portrait) and (max-width:630px){
+  #cover-stage .cover-light-plate[data-mood="rain"]::before{
+    clip-path:polygon(12% 11%,69% 22%,96% 46%,0 68%);
+    mask-image:linear-gradient(100deg,#0000,#000b 16%,#0008 66%,#0000 91%);
+  }
+  #cover-stage .cover-light-plate[data-mood="amber"]{background:radial-gradient(ellipse at 18% 34%,#e39a7373,transparent 57%),#4b233a48}
+}
+@media (prefers-reduced-motion: reduce){
+  #cover-stage .cover-light-plate{transition:none}
+}
+body.still #cover-stage .cover-light-plate{transition:none}
